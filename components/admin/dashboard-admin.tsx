@@ -67,7 +67,7 @@ export function AdminDashboard({ data }: { data: DashboardData }) {
         </div>
         <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-surface">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-success to-emerald-400"
+            className="h-full rounded-full bg-success"
             initial={{ width: 0 }}
             animate={{ width: `${stats.rate}%` }}
             transition={{ duration: 0.8, ease: "easeOut" }}

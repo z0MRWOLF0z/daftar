@@ -5,7 +5,7 @@ import { SettingsAdmin } from "@/components/admin/settings-admin";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Paramètres — Hodhour",
+  title: "Paramètres — Daftar",
 };
 
 export default async function SettingsPage() {

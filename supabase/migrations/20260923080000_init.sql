@@ -1,4 +1,4 @@
--- Initial schema for Hodhour (registre).
+-- Initial schema for Daftar (registre).
 -- Hand-authored from lib/db/database.ts + lib/db/types.ts (the project's
 -- domain model). All ids are client-generated-free: they default server-side.
 

@@ -28,7 +28,7 @@ export function TeachersAdmin({ data }: { data: TeachersData }) {
   useEffect(() => {
     if (!created) return;
     let mounted = true;
-    generateQR(`hodhour:${created.key}`).then((url) => {
+    generateQR(`daftar:${created.key}`).then((url) => {
       if (mounted) setQrsrc(url);
     });
     return () => {
@@ -76,7 +76,7 @@ export function TeachersAdmin({ data }: { data: TeachersData }) {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="text-xs text-muted">Gestion</p>
+        <p className="text-xs text-muted">Créez les enseignants et générez leurs clés d'accès QR.</p>
         <h1 className="font-display text-2xl font-bold tracking-tight">Enseignants</h1>
       </div>
 

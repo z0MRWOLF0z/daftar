@@ -91,7 +91,7 @@ export function StudentsAdmin({ data }: { data: StudentsData }) {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="text-xs text-muted">Gestion</p>
+        <p className="text-xs text-muted">Importez les listes d'élèves par collage et gérez les groupes.</p>
         <h1 className="font-display text-2xl font-bold tracking-tight">Élèves</h1>
       </div>
 

@@ -7,7 +7,7 @@ import { DoorOpen } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Emploi du temps — Hodhour",
+  title: "Emploi du temps — Daftar",
 };
 
 export default async function SchedulePage() {

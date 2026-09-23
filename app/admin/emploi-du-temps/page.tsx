@@ -5,7 +5,7 @@ import { TimetableAdmin } from "@/components/admin/timetable-admin";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Emploi du temps — Hodhour",
+  title: "Emploi du temps — Daftar",
 };
 
 export default async function TimetablePage() {

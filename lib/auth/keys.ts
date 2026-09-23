@@ -22,6 +22,10 @@ export function generateAccessKey(): string {
 export function normalizeAccessKey(input: string): string {
   let cleaned = input.toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (cleaned.startsWith("PROF")) cleaned = cleaned.slice(4);
+  else {
+    const i = cleaned.indexOf("PROF");
+    if (i > 0) cleaned = cleaned.slice(i + 4);
+  }
   return cleaned.replace(/[O]/g, "0").replace(/[IL]/g, "1");
 }
 

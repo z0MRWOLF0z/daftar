@@ -3,7 +3,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { endOfSchoolDay } from "@/lib/time";
 
-const ISSUER = "hodhour";
+const ISSUER = "daftar";
 
 export type SessionKind = "teacher" | "admin";
 
@@ -22,8 +22,8 @@ function getSecret(): Uint8Array {
   return new TextEncoder().encode(secret);
 }
 
-export const TEACHER_COOKIE = "hodhour_t";
-export const ADMIN_COOKIE = "hodhour_a";
+export const TEACHER_COOKIE = "daftar_t";
+export const ADMIN_COOKIE = "daftar_a";
 
 export async function signSession(payload: SessionPayload): Promise<string> {
   const exp = endOfSchoolDay();

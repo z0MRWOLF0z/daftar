@@ -6,7 +6,7 @@ import { SetupForm } from "@/components/auth/setup-form";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Configuration — Hodhour",
+  title: "Configuration — Daftar",
 };
 
 export default async function SetupPage() {

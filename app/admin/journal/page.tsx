@@ -6,7 +6,7 @@ import { GlassCard } from "@/components/glass/glass-card";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Journal — Hodhour",
+  title: "Journal — Daftar",
 };
 
 const ACTION_LABELS: Record<string, string> = {
@@ -49,10 +49,10 @@ export default async function JournalPage() {
                 {ACTION_LABELS[l.action] ?? l.action}
                 <span
                   className={
-                    "ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold " +
-                    (l.actor_type === "admin"
-                      ? "bg-violet-500/15 text-violet-400"
-                      : "bg-info-soft text-info")
+"ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold " +
+                      (l.actor_type === "admin"
+                        ? "bg-accent/10 text-accent"
+                        : "bg-info-soft text-info")
                   }
                 >
                   {l.actor_type === "admin" ? "Admin" : "Enseignant"}

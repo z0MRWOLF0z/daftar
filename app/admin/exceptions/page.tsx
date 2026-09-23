@@ -5,7 +5,7 @@ import { ExceptionsAdmin } from "@/components/admin/exceptions-admin";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Exceptions — Hodhour",
+  title: "Exceptions — Daftar",
 };
 
 export default async function ExceptionsPage() {

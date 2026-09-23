@@ -5,7 +5,7 @@ import { TeacherDashboard } from "@/components/teacher/dashboard-view";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Tableau de bord — Hodhour",
+  title: "Tableau de bord — Daftar",
 };
 
 export default async function DashboardPage() {

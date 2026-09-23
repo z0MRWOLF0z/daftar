@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export const GlassCard = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   function GlassCard({ className, ...props }, ref) {
     return (
-      <div ref={ref} className={cn("glass rounded-2xl", className)} {...props} />
+      <div ref={ref} className={cn("glass rounded-xl", className)} {...props} />
     );
   },
 );
@@ -26,7 +26,7 @@ export function GlassCardHeader({
     <div className={cn("flex items-start justify-between gap-3 px-5 pt-4 pb-3", className)}>
       <div className="flex items-center gap-3">
         {icon && (
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 text-accent">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-surface text-accent ring-1 ring-border">
             {icon}
           </span>
         )}

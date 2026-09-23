@@ -5,7 +5,7 @@ import { TeachersAdmin } from "@/components/admin/teachers-admin";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Enseignants — Hodhour",
+  title: "Enseignants — Daftar",
 };
 
 export default async function TeachersPage() {

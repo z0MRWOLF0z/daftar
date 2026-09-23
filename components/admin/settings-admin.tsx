@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   CalendarDays,
+  ClipboardPaste,
   GraduationCap,
   KeySquare,
   Palette,
@@ -16,6 +17,7 @@ import {
 import { toast } from "sonner";
 import {
   addHoliday,
+  bulkAddSubjects,
   createAcademicYear,
   createAdminAccount,
   createSubject,
@@ -31,7 +33,8 @@ import {
 import type { getSettingsAdminPage } from "@/lib/actions/admin-data";
 import { GlassButton } from "@/components/glass/glass-button";
 import { GlassCard } from "@/components/glass/glass-card";
-import { Field, GlassInput, GlassSelect } from "@/components/glass/glass-input";
+import { Field, GlassInput, GlassSelect, GlassTextarea } from "@/components/glass/glass-input";
+import { Modal } from "@/components/glass/modal";
 import { formatDateFR } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
@@ -54,6 +57,8 @@ export function SettingsAdmin({ data }: { data: SettingsData }) {
   const [subjects, setSubjects] = useState(data.subjects);
   const [holidays, setHolidays] = useState(data.holidays);
   const [admins, setAdmins] = useState(data.admins);
+  const [subjectPasteOpen, setSubjectPasteOpen] = useState(false);
+  const [subjectPasteRaw, setSubjectPasteRaw] = useState("");
   const [busy, setBusy] = useState(false);
 
   const isSuper = data.currentRole === "super_admin";
@@ -208,6 +213,33 @@ export function SettingsAdmin({ data }: { data: SettingsData }) {
       toast.success("Matière supprimée.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Suppression impossible.");
+    }
+  }
+
+  async function commitSubjectPaste() {
+    const names = subjectPasteRaw
+      .split(/[\r\n,;]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (names.length === 0) {
+      toast.error("Collez au moins une matière.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await bulkAddSubjects(names);
+      toast.success(
+        res.added > 0
+          ? `${res.added} matière(s) ajoutée(s).${res.skipped > 0 ? ` ${res.skipped} déjà existante(s) ignorée(s).` : ""}`
+          : "Toutes les matières collées existent déjà.",
+      );
+      setSubjectPasteOpen(false);
+      setSubjectPasteRaw("");
+      window.location.reload();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Ajout impossible.");
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -383,7 +415,7 @@ export function SettingsAdmin({ data }: { data: SettingsData }) {
                     type="checkbox"
                     checked={s.isBreak}
                     onChange={(e) => updateSlot(i, { isBreak: e.target.checked })}
-                    className="h-4 w-4 rounded accent-violet-500"
+                    className="h-4 w-4 rounded accent-accent"
                   />
                   Récré
                 </label>
@@ -444,12 +476,15 @@ export function SettingsAdmin({ data }: { data: SettingsData }) {
           <GlassButton type="submit" loading={busy} className="shrink-0">
             <Plus className="h-4 w-4" /> Ajouter
           </GlassButton>
+          <GlassButton type="button" variant="secondary" className="shrink-0" onClick={() => setSubjectPasteOpen(true)}>
+            <ClipboardPaste className="h-4 w-4" /> Coller une liste
+          </GlassButton>
         </form>
         <div className="mt-3 flex flex-wrap gap-2">
           {subjects.map((s) => (
             <span
               key={s.id}
-              className="inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3 py-1.5 text-sm"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm"
             >
               {s.name}
               <button
@@ -571,6 +606,30 @@ export function SettingsAdmin({ data }: { data: SettingsData }) {
           </GlassButton>
         </form>
       </Section>
+
+      {/* Collage des matières */}
+      <Modal open={subjectPasteOpen} onClose={() => setSubjectPasteOpen(false)} title="Coller une liste de matières">
+        <div className="flex flex-col gap-3">
+          <p className="text-xs text-muted">
+            Collez une liste de matières — une par ligne, ou séparées par des virgules ou des points-virgules.
+            Les matières déjà existantes sont ignorées.
+          </p>
+          <GlassTextarea
+            value={subjectPasteRaw}
+            onChange={(e) => setSubjectPasteRaw(e.target.value)}
+            rows={6}
+            placeholder={"Mathématiques\nPhysique-Chimie\nSVT\nHistoire\nInformatique"}
+          />
+          <div className="flex justify-end gap-2">
+            <GlassButton variant="secondary" type="button" onClick={() => setSubjectPasteOpen(false)}>
+              Annuler
+            </GlassButton>
+            <GlassButton onClick={commitSubjectPaste} loading={busy}>
+              Ajouter les matières
+            </GlassButton>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }
@@ -579,7 +638,7 @@ function Section({ icon, title, children }: { icon: React.ReactNode; title: stri
   return (
     <GlassCard className="p-5">
       <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-accent">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-surface text-accent ring-1 ring-border">
           {icon}
         </span>
         <h2 className="font-display text-base font-semibold">{title}</h2>

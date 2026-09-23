@@ -5,7 +5,7 @@ import { Html5Qrcode } from "html5-qrcode";
 import { X } from "lucide-react";
 import { GlassButton } from "@/components/glass/glass-button";
 
-const SCANNER_ID = "hodhour-qr-scanner";
+const SCANNER_ID = "daftar-qr-scanner";
 
 export function QRScannerModal({
   onClose,
@@ -65,7 +65,7 @@ export function QRScannerModal({
   }, [onScan, stop]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <div className="glass-strong w-full max-w-sm rounded-2xl p-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-display text-base font-bold">Scanner le QR code</h2>

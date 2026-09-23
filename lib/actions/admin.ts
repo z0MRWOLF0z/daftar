@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/admin-session";
 import {
   countAdmins,
+  copyTimetableDay,
   deleteClass,
   deleteException,
   deleteHoliday,
@@ -19,10 +20,13 @@ import {
   insertHoliday,
   insertSchoolStudents,
   insertSubject,
+  insertSubjects,
   insertTeacher,
+  insertTimetableEntries,
   insertTimetableEntry,
   insertYear,
   listCurrentTermRange,
+  listSubjects,
   renameSubject,
   replaceAllSlots,
   setActiveDays,
@@ -204,6 +208,27 @@ export async function removeSubject(subjectId: string) {
   return { ok: true };
 }
 
+export async function bulkAddSubjects(raw: unknown) {
+  await requireAdmin();
+  const names = z
+    .array(z.string().min(2).max(80).trim())
+    .min(1)
+    .max(100)
+    .parse(raw);
+  const existing = await listSubjects();
+  const seen = new Set(existing.map((s) => s.name.toLowerCase()));
+  const fresh: string[] = [];
+  for (const n of names) {
+    const key = n.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    fresh.push(n);
+  }
+  if (fresh.length > 0) await insertSubjects(fresh);
+  revalidatePath("/admin/parametres");
+  return { ok: true, added: fresh.length, skipped: names.length - fresh.length };
+}
+
 // ------------------------------------------------------------------ slots & days
 
 const slotSchema = z.object({
@@ -276,6 +301,53 @@ export async function removeTimetableEntry(entryId: string) {
 export async function toggleTimetableActive(entryId: string, active: boolean) {
   await requireAdmin();
   await toggleTimetableEntryActive(entryId, active);
+  revalidatePath("/admin/emploi-du-temps");
+  return { ok: true };
+}
+
+const timetableRowSchema = z.object({
+  dayOfWeek: z.number().int().min(1).max(7),
+  periodSlotId: z.string().uuid(),
+  classId: z.string().uuid(),
+  subjectId: z.string().uuid(),
+  teacherId: z.string().uuid(),
+  room: z.string().max(40).nullable(),
+  groupLabel: z.string().max(30).nullable(),
+  validFrom: z.string().regex(dateRe),
+  validUntil: z.string().regex(dateRe).nullable(),
+});
+
+export async function bulkAddTimetableEntries(raw: unknown) {
+  await requireAdmin();
+  const year = await getCurrentYear();
+  if (!year) throw new Error("Année scolaire non configurée.");
+  const rows = z.array(timetableRowSchema).min(1).max(500).parse(raw);
+  await insertTimetableEntries(
+    rows.map((r) => ({
+      academic_year_id: year.id as string,
+      day_of_week: r.dayOfWeek,
+      period_slot_id: r.periodSlotId,
+      class_id: r.classId,
+      subject_id: r.subjectId,
+      teacher_id: r.teacherId,
+      room: r.room,
+      group_label: r.groupLabel,
+      valid_from: r.validFrom,
+      valid_until: r.validUntil,
+    })),
+  );
+  revalidatePath("/admin/emploi-du-temps");
+  return { ok: true, count: rows.length };
+}
+
+export async function duplicateTimetableDay(fromDay: number, toDays: number[]) {
+  await requireAdmin();
+  const year = await getCurrentYear();
+  if (!year) throw new Error("Année scolaire non configurée.");
+  const from = z.number().int().min(1).max(7).parse(fromDay);
+  const to = z.array(z.number().int().min(1).max(7)).min(1).max(6).parse(toDays);
+  if (to.includes(from)) throw new Error("Le jour source est aussi dans la liste des jours cibles.");
+  await copyTimetableDay(year.id as string, from, to);
   revalidatePath("/admin/emploi-du-temps");
   return { ok: true };
 }

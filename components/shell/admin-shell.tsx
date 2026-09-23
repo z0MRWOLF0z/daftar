@@ -47,11 +47,11 @@ export function AdminShell({
   return (
     <div className="min-h-dvh md:flex">
       {/* Barre latérale — bureau */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-border bg-background/70 p-4 backdrop-blur-xl md:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-border bg-background-elevated p-4 md:flex">
         <div className="mb-6 flex items-center gap-3 px-1">
           <LogoMark size="sm" />
           <div>
-            <p className="font-display text-lg font-bold leading-none">Hodhour</p>
+            <p className="font-display text-lg font-bold leading-none">Daftar</p>
             <p className="mt-1 text-[11px] text-muted">Administration</p>
           </div>
         </div>
@@ -67,8 +67,8 @@ export function AdminShell({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
-                  active ? "bg-surface text-accent" : "text-muted hover:bg-surface hover:text-foreground",
+                  "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  active ? "bg-accent/10 text-accent" : "text-muted hover:bg-surface hover:text-foreground",
                 )}
               >
                 <item.icon className="h-4.5 w-4.5" />
@@ -88,12 +88,12 @@ export function AdminShell({
 
       {/* En-tête mobile */}
       <div className="md:hidden">
-        <header className="sticky top-0 z-40 border-b border-border bg-background/70 px-4 py-3 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-border bg-background-elevated px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <LogoMark size="sm" />
               <div>
-                <p className="font-display text-base font-bold leading-none">Hodhour</p>
+                <p className="font-display text-base font-bold leading-none">Daftar</p>
                 <p className="mt-1 text-[11px] text-muted">{adminName}</p>
               </div>
             </div>
@@ -103,7 +103,7 @@ export function AdminShell({
             </div>
           </div>
         </header>
-        <nav className="no-scrollbar sticky top-[57px] z-30 flex gap-1 overflow-x-auto border-b border-border bg-background/70 px-2 py-2 backdrop-blur-xl">
+        <nav className="no-scrollbar sticky top-[57px] z-30 flex gap-1 overflow-x-auto border-b border-border bg-background-elevated px-2 py-2">
           {items.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -112,7 +112,7 @@ export function AdminShell({
                 href={item.href}
                 className={cn(
                   "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap",
-                  active ? "bg-surface text-accent" : "text-muted",
+                  active ? "bg-accent/10 text-accent" : "text-muted",
                 )}
               >
                 <item.icon className="h-4 w-4" />

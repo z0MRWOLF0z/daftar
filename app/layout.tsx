@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import { ThemeProvider, ThemedToaster } from "@/components/theme-provider";
 import "./globals.css";
 
@@ -8,19 +8,14 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: {
-    default: "Hodhour — Appel numérique du lycée",
-    template: "%s — Hodhour",
+    default: "Daftar — Appel numérique du lycée",
+    template: "%s — Daftar",
   },
   description:
     "Système d'appel numérique pour les lycées tunisiens. Remplacez la feuille d'appel papier par un appareil simple et fiable.",
-  applicationName: "Hodhour",
+  applicationName: "Daftar",
   robots: { index: false, follow: false },
 };
 
@@ -29,8 +24,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f6fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0e17" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#171715" },
   ],
 };
 
@@ -38,13 +33,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased dark`}
+      className={`${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full">
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('hodhour-theme');if(t!=='light'&&t!=='dark'){t='dark';}var d=document.documentElement;if(t==='light'){d.classList.remove('dark');}else{d.classList.add('dark');}}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('daftar-theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}`,
           }}
         />
         <ThemeProvider>

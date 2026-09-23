@@ -79,7 +79,7 @@ export function ClassesAdmin({ data }: { data: ClassesData }) {
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs text-muted">Gestion</p>
+          <p className="text-xs text-muted">Organisez les classes et suivez leurs effectifs.</p>
           <h1 className="font-display text-2xl font-bold tracking-tight">Classes</h1>
         </div>
         <GlassButton size="sm" onClick={() => setCreating(true)}>
@@ -97,7 +97,7 @@ export function ClassesAdmin({ data }: { data: ClassesData }) {
         {classes.map((c) => (
           <GlassCard key={c.id} className="p-5">
             <div className="flex items-start justify-between gap-2">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 text-accent">
+              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-surface text-accent ring-1 ring-border">
                 <GraduationCap className="h-5 w-5" />
               </span>
               <div className="flex gap-1">

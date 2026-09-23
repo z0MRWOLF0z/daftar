@@ -44,7 +44,7 @@ export function StatusCycle({
     return (
       <motion.button
         type="button"
-        whileTap={{ scale: 0.92 }}
+        whileTap={{ scale: 0.97 }}
         onClick={cycle}
         disabled={disabled}
         aria-label="Non marqué — toucher pour marquer présent"
@@ -59,7 +59,7 @@ export function StatusCycle({
   return (
     <motion.button
       type="button"
-      whileTap={{ scale: 0.92 }}
+      whileTap={{ scale: 0.97 }}
       onClick={cycle}
       disabled={disabled}
       aria-label={`${def.full} — toucher pour changer`}
@@ -70,9 +70,9 @@ export function StatusCycle({
     >
       <motion.span
         key={status}
-        initial={{ scale: 0.4, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 500, damping: 24 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.15 }}
         className={cn("h-2 w-2 rounded-full", def.dot)}
       />
       {def.short}

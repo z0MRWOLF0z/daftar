@@ -98,7 +98,7 @@ export function SessionScreen({ data }: { data: SessionScreenData }) {
     <div className="flex min-h-[calc(100dvh-88px)] flex-col gap-4">
       {/* En-tête séance */}
       <GlassCard className="overflow-hidden">
-        <div className="border-b border-border/60 bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-cyan-500/10 px-5 py-4">
+        <div className="border-b border-border bg-surface px-5 py-4">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="font-display text-xl font-bold leading-tight">{data.view.class_name}</p>
@@ -337,11 +337,12 @@ function ConfirmDialog({
 }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="glass-strong w-full max-w-sm rounded-2xl p-5"
+        transition={{ duration: 0.15, ease: "easeOut" }}
+        className="glass-strong w-full max-w-sm rounded-xl p-5"
       >
         <h2 className="font-display text-base font-bold">Élèves non marqués</h2>
         <p className="mt-2 text-sm text-muted">

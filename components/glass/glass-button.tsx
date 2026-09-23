@@ -4,17 +4,18 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "focus-ring inline-flex items-center justify-center gap-2 rounded-xl font-medium select-none transition-all disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]",
+  "focus-ring inline-flex items-center justify-center gap-2 rounded-xl font-medium select-none transition-colors disabled:opacity-50 disabled:pointer-events-none",
   {
     variants: {
       variant: {
-        primary: "btn-gradient text-sm font-semibold",
+        primary:
+          "bg-accent text-sm font-semibold text-white shadow-sm hover:bg-accent2",
         secondary:
-          "glass-strong text-sm font-medium text-foreground hover:brightness-110",
-        ghost: "text-sm font-medium text-muted hover:text-foreground hover:bg-surface",
+          "glass text-sm font-medium text-foreground hover:bg-surface-strong",
+        ghost: "text-sm font-medium text-muted hover:bg-surface hover:text-foreground",
         danger:
-          "text-sm font-medium text-danger border border-danger/40 bg-danger-soft hover:bg-danger/15",
-        outline: "glass text-sm font-medium text-foreground hover:brightness-110",
+          "text-sm font-medium text-danger bg-danger-soft border border-danger/30 hover:bg-danger/15",
+        outline: "glass text-sm font-medium text-foreground hover:bg-surface-strong",
       },
       size: {
         default: "h-11 px-4",

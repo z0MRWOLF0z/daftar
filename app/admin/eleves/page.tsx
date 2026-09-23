@@ -5,7 +5,7 @@ import { StudentsAdmin } from "@/components/admin/students-admin";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Élèves — Hodhour",
+  title: "Élèves — Daftar",
 };
 
 export default async function StudentsPage({ searchParams }: { searchParams: Promise<{ classe?: string }> }) {

@@ -5,7 +5,7 @@ import { AdminDashboard } from "@/components/admin/dashboard-admin";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Tableau de bord — Hodhour",
+  title: "Tableau de bord — Daftar",
 };
 
 export default async function DashboardPage() {

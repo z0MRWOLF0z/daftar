@@ -19,12 +19,12 @@ export function TeacherShell({ children, teacherName, logoutAction }: { children
   const hideNav = pathname.startsWith("/session/");
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/70 px-4 py-3 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-border bg-background-elevated px-4 py-3">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <LogoMark size="sm" />
             <div>
-              <p className="font-display text-base font-bold leading-none">Hodhour</p>
+              <p className="font-display text-base font-bold leading-none">Daftar</p>
               <p className="mt-1 max-w-36 truncate text-xs text-muted">{teacherName}</p>
             </div>
           </div>
@@ -46,7 +46,7 @@ export function TeacherShell({ children, teacherName, logoutAction }: { children
 
 export function TeacherNav({ pathname }: { pathname: string }) {
   return (
-    <nav className="glass-strong fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-lg items-center justify-around rounded-2xl px-1 py-1.5 safe-bottom">
+    <nav className="glass-strong fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-lg items-center justify-around rounded-xl px-1 py-1.5 safe-bottom shadow-pop">
       {items.map((item) => {
         const active =
           item.href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(item.href);
@@ -55,8 +55,8 @@ export function TeacherNav({ pathname }: { pathname: string }) {
             key={item.href}
             href={item.href}
             className={cn(
-              "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-3 py-1 text-[11px] font-medium transition-colors",
-              active ? "bg-surface text-accent" : "text-muted hover:text-foreground",
+              "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-medium transition-colors",
+              active ? "bg-accent/10 text-accent" : "text-muted hover:text-foreground",
             )}
           >
             <item.icon className="h-5 w-5" />

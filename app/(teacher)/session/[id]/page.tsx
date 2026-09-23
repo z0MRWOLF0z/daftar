@@ -6,7 +6,7 @@ import { SessionScreen } from "@/components/session/session-screen";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Séance — Hodhour",
+  title: "Séance — Daftar",
 };
 
 export default async function SessionPage({ params }: { params: Promise<{ id: string }> }) {

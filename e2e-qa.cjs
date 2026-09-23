@@ -174,6 +174,8 @@ const log = (step, ok, extra = "") => {
   await admin.locator('[name=teacher]').selectOption({ label: TEACHER_NAME });
   await admin.locator('[name=room]').fill(ROOM);
   await admin.getByRole("button", { name: "Ajouter", exact: true }).click();
+  await admin.waitForLoadState("networkidle");
+  await admin.getByRole("button", { name: /^Liste$/ }).click();
   await admin.getByText(`${CLASS_NAME} · ${SUBJECT}`).first().waitFor();
   await admin.waitForLoadState("networkidle");
   log("7. Timetable entry added", true, `${slotLabel} day=${dow}`);

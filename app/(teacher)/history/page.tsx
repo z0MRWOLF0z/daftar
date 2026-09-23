@@ -9,7 +9,7 @@ import { SessionBadge } from "@/components/session/session-screen";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Historique — Hodhour",
+  title: "Historique — Daftar",
 };
 
 export default async function HistoryPage() {

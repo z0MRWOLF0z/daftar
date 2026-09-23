@@ -28,7 +28,7 @@ export function SetupForm() {
   return (
     <GlassCard className="p-6">
       <div className="mb-5 flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 text-accent">
+        <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-surface text-accent ring-1 ring-border">
           <Rocket className="h-5 w-5" />
         </span>
         <div>

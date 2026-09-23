@@ -84,6 +84,7 @@ export function TeacherDashboard({ initial }: { initial: DashboardView }) {
           key="current"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
           className="flex flex-col gap-3"
         >
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">

@@ -5,7 +5,7 @@ import { ReportsAdmin } from "@/components/admin/reports-admin";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Rapports — Hodhour",
+  title: "Rapports — Daftar",
 };
 
 export default async function ReportsPage() {

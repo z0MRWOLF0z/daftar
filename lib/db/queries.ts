@@ -155,6 +155,12 @@ export async function insertSubject(name: string) {
   return unwrap(res, "Création de la matière");
 }
 
+export async function insertSubjects(names: string[]) {
+  if (names.length === 0) return [];
+  const res = await getDb().from("subjects").insert(names.map((name) => ({ name }))).select("id");
+  return unwrap(res, "Création des matières");
+}
+
 export async function renameSubject(id: string, name: string) {
   const res = await getDb().from("subjects").update({ name }).eq("id", id);
   if (res.error) throw new Error(`matière ${id} : ${res.error.message}`);
@@ -364,6 +370,42 @@ export async function insertTimetableEntry(row: {
 }) {
   const res = await getDb().from("timetable_entries").insert({ ...row, is_active: true }).select().single();
   return unwrap(res, "Création de la séance");
+}
+
+export async function insertTimetableEntries(
+  rows: Array<{
+    academic_year_id: string;
+    day_of_week: number;
+    period_slot_id: string;
+    class_id: string;
+    subject_id: string;
+    teacher_id: string;
+    room: string | null;
+    group_label: string | null;
+    valid_from: string;
+    valid_until: string | null;
+    is_active?: boolean;
+  }>,
+) {
+  if (rows.length === 0) return [];
+  const res = await getDb()
+    .from("timetable_entries")
+    .insert(rows.map((r) => ({ ...r, is_active: r.is_active ?? true })))
+    .select("id");
+  return unwrap(res, "Création des séances");
+}
+
+export async function copyTimetableDay(yearId: string, fromDay: number, toDays: number[]) {
+  const src = await getDb()
+    .from("timetable_entries")
+    .select(
+      "academic_year_id, day_of_week, period_slot_id, class_id, subject_id, teacher_id, room, group_label, valid_from, valid_until, is_active",
+    )
+    .eq("academic_year_id", yearId)
+    .eq("day_of_week", fromDay);
+  if (src.error) throw new Error(`lecture du jour ${fromDay} : ${src.error.message}`);
+  const rows = src.data ?? [];
+  await insertTimetableEntries(toDays.flatMap((d) => rows.map((r) => ({ ...r, day_of_week: d }))));
 }
 
 export async function deleteTimetableEntry(id: string) {

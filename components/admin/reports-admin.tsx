@@ -79,7 +79,7 @@ export function ReportsAdmin({ data }: { data: ReportsData }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `rapport-hodhour-${filters.from ?? "debut"}-${filters.to ?? "fin"}.csv`;
+    a.download = `rapport-daftar-${filters.from ?? "debut"}-${filters.to ?? "fin"}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
